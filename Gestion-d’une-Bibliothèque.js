@@ -129,8 +129,21 @@ function trierParAnne() {
 }
 
 function livresDisponibles() {
-  const livresDi = livres.filter((l) => l.disponible == true);
-  return livresDi;
+  const livresDispo = livres.filter((l) => l.disponible === true);
+
+  if (livresDispo.length > 0) {
+    console.log(`=================< Livres Disponibles : >=================`);
+    livresDispo.map((livre) => {
+      console.log(`---------------------------------------------------
+ | ID : ${livre.id_livre}.
+ | Titre : ${livre.titre}.
+ | Auteur : ${livre.auteur}.
+ | Année : ${livre.annee}.
+ ---------------------------------------------------`);
+    });
+  } else {
+    console.log("Aucun livre disponible pour le moment !");
+  }
 }
 
 function rechercherLivre() {
